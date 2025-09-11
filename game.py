@@ -99,13 +99,30 @@ board_height = terminal_height - 2  # Leave some space for prompt
 print(f"Board size: {board_height} x {board_width}")
 print()
 
-a_dead_state = dead_state(board_height, board_width)
-render(a_dead_state)
+# a_dead_state = dead_state(board_height, board_width)
+# render(a_dead_state)
 
 print()
 a_random_state = random_state(board_height, board_width)
-render(a_random_state)
 
-print("\n--- Next Generation ---")
-next_generation = next_board_state(a_random_state)
-render(next_generation)
+# Run the game forever
+import time
+generation = 0
+current_state = a_random_state
+
+while True:
+    # Clear screen (works on most terminals)
+    print("\033[2J\033[H", end="")
+    
+    print(f"Generation {generation}")
+    print(f"Board size: {board_height} x {board_width}")
+    print()
+    
+    render(current_state)
+    
+    # Calculate next generation
+    current_state = next_board_state(current_state)
+    generation += 1
+    
+    # Small delay to make it watchable
+    time.sleep(0.1)
